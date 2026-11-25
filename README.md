@@ -4,13 +4,13 @@
 
 # GameCrafter: An Agentic Framework for Multi-Gameplay Game World Generation
 
-Zhiyang Deng<sup>1,2,†</sup>, Xiyao Deng<sup>1,2,†</sup>, Yeying Jin<sup>1,2,‡,*</sup>
+[Zhiyang Deng](https://teawhite.cn/)<sup>1,2,†</sup>, Xiyao Deng<sup>1,2,†</sup>, [Yeying Jin](https://jinyeying.github.io/)<sup>1,2,‡,*</sup>
 
 <sup>1</sup>Tencent, <sup>2</sup>National University of Singapore
 
 <sup>†</sup>Equal contribution. Work done during research internships at Tencent · <sup>‡</sup>Project lead · <sup>*</sup>Corresponding author
 
-[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](https://github.com/TeaWhiteBro/GameCrafter/blob/main/paper/GameCrafter.pdf)
+[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/GameCrafter.pdf)
 [![Project Page](https://img.shields.io/badge/Project-Page-2f6f4f.svg)](https://teawhite.cn/GameCrafter/)
 [![Scenes](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Scenes-ffcc4d.svg)](https://huggingface.co/datasets/teawhite/GameCrafter)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey.svg)](LICENSE)
