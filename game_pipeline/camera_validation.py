@@ -1,7 +1,7 @@
 """Exercise view switches in one running game, separate from fixed-view route QA."""
 from pathlib import Path
-import shutil,time
-from .core import StageError,read_json,write_json
+import shutil
+from .core import StageError,file_clock,read_json,write_json
 from .rendering import launch_args
 
 def validate_report(report):
@@ -26,7 +26,7 @@ def run(ctx,cfg):
     project=ctx.inputs['ue_assemble']['project'];base=Path(project).parent
     expected=base/'Saved/GameDemoCameraQA.json'
     if expected.exists():expected.unlink()
-    start=time.time()
+    start=file_clock(base)
     # A runtime-only fixed-step toggle can miss engine startup timing state.
     # Initialize fixed 60 Hz before the world starts; screenshots must not add simulation time.
     ctx.run([ctx.machine['unreal_editor'],project,'/Game/Generated/Maps/Demo','-game','-RenderOffscreen',

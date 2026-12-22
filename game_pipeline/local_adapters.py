@@ -1,7 +1,7 @@
 from __future__ import annotations
-import json, os, shutil, sys, time, math
+import json, os, shutil, sys, math
 from pathlib import Path
-from .core import ROOT, StageError, read_json, write_json, digest, fingerprint
+from .core import ROOT, StageError, file_clock, read_json, write_json, digest, fingerprint
 from .contracts import validate_rig
 from .rendering import launch_args
 
@@ -220,7 +220,7 @@ def playtest(ctx,cfg):
     for name,flag,filename in tests:
         old=base/'Saved'/filename
         if old.exists():old.unlink()
-        capture_start=time.time()
+        capture_start=file_clock(base)
         extra=['-PipelineFacingFault=90'] if name=='facing_fault' else []
         if name.startswith('roam_'):extra=['-PipelineCamera='+name.removeprefix('roam_')]
         ctx.run([ctx.machine['unreal_editor'],project,'/Game/Generated/Maps/Demo','-game','-RenderOffscreen','-windowed','-ResX=1600','-ResY=900',

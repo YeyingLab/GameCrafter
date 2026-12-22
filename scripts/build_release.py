@@ -20,11 +20,11 @@ FILES = [
     'attach_geometry_diagnostics.py','inspect_pixel.py','preview_scene.py',
     'setup.ps1','requirements.lock.txt','toolchain.lock.json','machine.example.json','config/production_rules.json',
     'examples/local_assets.spec.json','examples/mesh_source_variants.json',
-    'examples/benchmark_prompts.json','examples/prompts/agent_task.txt']
+    'examples/benchmark_prompts.json','examples/prompts/agent_task.txt','paper/GameCrafter.pdf']
 DIRECTORIES = ['game_pipeline','adapters','templates/Source','tests','config','docs','.github','scripts','examples/prompts','assets']
 SUFFIXES={'.py','.cpp','.h','.cs','.json','.md','.html','.css','.js','.svg','.txt','.yml','.yaml','.ps1','.jpg','.png'}
-# README figures under assets/ are exported as-is; text checks apply to every other file.
-BINARY={'.jpg','.png'}
+# README figures and the paper PDF are exported as-is; text checks apply to every other file.
+BINARY={'.jpg','.png','.pdf'}
 SECRET = re.compile(r'\bsk-[A-Za-z0-9_\-]{12,}|Bearer\s+(?!\$|YOUR_|<|\{|\+)[A-Za-z0-9_\-]{18,}')
 PRIVATE = re.compile(r'[A-Z]:[/\\]+Users[/\\]+(?!YOUR_USER[/\\]|Public[/\\]|Default[/\\])[^/\\\s"\']+[/\\]|Documents[/\\]+Codex[/\\]+20\d\d',re.I)
 

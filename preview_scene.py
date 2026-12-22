@@ -1,7 +1,7 @@
 """Capture the latest assembled scene before the full gameplay suite; not a release gate."""
 import argparse,json,sqlite3,subprocess,time,shutil
 from pathlib import Path
-from game_pipeline.core import RunLock,read_json,write_json,StageError
+from game_pipeline.core import RunLock,file_clock,read_json,write_json,StageError
 from game_pipeline.rendering import launch_args
 
 def main():
@@ -15,7 +15,7 @@ def main():
         if not row or row[1]!='complete':raise StageError('First run the pipeline through ue_assemble.')
         project=Path(json.loads(row[0])['project']);out=root/'previews'/str(time.time_ns());out.mkdir(parents=True)
         startup=subprocess.STARTUPINFO();startup.dwFlags|=subprocess.STARTF_USESHOWWINDOW;startup.wShowWindow=0
-        started=time.time()
+        started=file_clock(project.parent)
         with (out/'process.log').open('w',encoding='utf-8') as log:
             proc=subprocess.Popen([machine['unreal_editor'],str(project),'/Game/Generated/Maps/Demo','-game','-RenderOffscreen',
                 '-windowed','-ResX=1600','-ResY=900','-ForceRes','-NoSound','-unattended','-nosplash','-NoLiveCoding',

@@ -1,5 +1,5 @@
 from __future__ import annotations
-import contextlib, hashlib, json, os, sqlite3, subprocess, sys, time, uuid
+import contextlib, hashlib, json, os, sqlite3, subprocess, sys, tempfile, time, uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,6 +20,13 @@ def write_json(path,obj):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_name(path.name+'.part');tmp.write_text(json.dumps(obj,indent=2,ensure_ascii=False),encoding='utf-8');os.replace(tmp,path)
 def read_json(path): return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+def file_clock(folder):
+    """Current time as the file system stamps files in folder, for comparison with st_mtime.
+
+    time.time() rounds to a float differently from st_mtime, so a file written in
+    the same clock tick can look older than a start time taken from time.time().
+    """
+    with tempfile.TemporaryFile(dir=folder) as marker:return os.fstat(marker.fileno()).st_mtime
 def log(message): print(time.strftime('[%H:%M:%S] ')+message,flush=True)
 
 def implementation_inventory(root=ROOT):

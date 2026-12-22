@@ -1,7 +1,7 @@
 """Runtime observation producer, separate from visual review policy."""
 from pathlib import Path
-import shutil,time,re
-from .core import StageError,read_json,write_json
+import shutil,re
+from .core import StageError,file_clock,read_json,write_json
 from .rendering import launch_args
 
 def check_material_compilation(path):
@@ -41,7 +41,7 @@ def capture_runtime(ctx, project, scene, directory, oblique_views=False):
     for name,flag,filename in tests:
         path=base/'Saved'/filename
         if path.exists():path.unlink()
-        start=time.time()
+        start=file_clock(base)
         args=[ctx.machine['unreal_editor'],project,'/Game/Generated/Maps/Demo','-game','-RenderOffscreen',
             '-windowed','-ResX=1600','-ResY=900','-ForceRes','-NoSound','-unattended','-NoLiveCoding','-PipelineExit',
             '-'+flag,'-ddc=InstalledNoZenLocalFallback','-abslog='+str(directory/(name+'_engine.log'))]
