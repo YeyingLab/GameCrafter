@@ -10,8 +10,9 @@
 
 <sup>†</sup>共同第一作者，工作完成于腾讯研究实习期间 · <sup>‡</sup>项目负责人 · <sup>*</sup>通讯作者
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.31544-b31b1b.svg)](https://arxiv.org/abs/2612.31544)
 [![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/GameCrafter.pdf)
-[![Project Page](https://img.shields.io/badge/Project-Page-2f6f4f.svg)](https://teawhite.cn/GameCrafter/)
+[![Project Page](https://img.shields.io/badge/Project-Page-2f6f4f.svg)](https://yeyinglab.github.io/GameCrafter/)
 [![Scenes](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Scenes-ffcc4d.svg)](https://huggingface.co/datasets/teawhite/GameCrafter)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey.svg)](LICENSE)
 
@@ -52,7 +53,7 @@ GameCrafter 由论文中的四个部分组成：
 
 ![GameCrafter 生成的十个世界](assets/scenes.jpg)
 
-论文中的十个世界，每个都由一句提示词生成，游玩视频见[项目主页](https://teawhite.cn/GameCrafter/)。十个世界都已发布在 Hugging Face 的 [teawhite/GameCrafter](https://huggingface.co/datasets/teawhite/GameCrafter)，每个场景一个 ZIP（0.2–1.1 GB），都是完整、可编辑的 UE 5.8 工程，包含 C++ 源码、Windows 原生模块、生成提示词和便携启动器：
+论文中的十个世界，每个都由一句提示词生成，游玩视频见[项目主页](https://yeyinglab.github.io/GameCrafter/)。十个世界都已发布在 Hugging Face 的 [teawhite/GameCrafter](https://huggingface.co/datasets/teawhite/GameCrafter)，每个场景一个 ZIP（0.2–1.1 GB），都是完整、可编辑的 UE 5.8 工程，包含 C++ 源码、Windows 原生模块、生成提示词和便携启动器：
 
 ```powershell
 hf download teawhite/GameCrafter 01_Sunlit_Mediterranean_Courtyard.zip --repo-type dataset --local-dir scenes
@@ -164,7 +165,8 @@ $env:LEVELINFINITE_API_KEY = [System.Net.NetworkCredential]::new('', $gatewaySec
   title  = {GameCrafter: An Agentic Framework for Multi-Gameplay Game World Generation},
   author = {Deng, Zhiyang and Deng, Xiyao and Jin, Yeying},
   year   = {2026},
-  note   = {Preprint},
-  url    = {https://teawhite.cn/GameCrafter/}
+  eprint = {2612.31544},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2612.31544}
 }
 ```
